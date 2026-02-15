@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Інтэрактыўны плакат: Правапіс зычных (беларуская мова)</title>
+<style>
+  :root{
+    --bg:#0f172a;
+    --panel:#111827;
+    --card:#0b1220;
+    --ink:#e5e7eb;
+    --muted:#9ca3af;
+    --accent:#60a5fa;
+    --accent-2:#34d399;
+    --warn:#f59e0b;
+    --bad:#ef4444;
+    --good:#22c55e;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+    background: radial-gradient(1200px 1200px at 120% -10%, #1f2937 0%, #0b1020 40%, #050814 70%, #03060f 100%);
+    color:var(--ink);
+    line-height:1.5;
+  }
+  a{color:var(--accent)}
+  .wrap{
+    max-width:1100px;
+    margin-inline:auto;
+    padding:16px;
+  }
+  header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    padding:14px 16px;
+    background:linear-gradient(180deg, #0f172a 0%, #0b1220 100%);
+    border:1px solid #1f2937;
+    border-radius:16px;
+    position:sticky;
+    top:8px;
+    z-index:20;
+    backdrop-filter: blur(6px);
+  }
+  .title{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    flex:1;
+  }
+  .logo{
+    width:44px;height:44px;border-radius:12px;
+    background: conic-gradient(from 210deg, #60a5fa, #34d399, #f59e0b, #60a5fa);
+    position:relative;overflow:hidden;
+  }
+  .logo::after{
+    content:"";
+    position:absolute;inset:3px;border-radius:10px;background:#0b1220;
+  }
+  .title h1{
+    margin:0;font-size:1.1rem;font-weight:700;letter-spacing:.2px;
+  }
+  .title p{margin:0;color:var(--muted);font-size:.9rem}
+  .search{
+    flex:1;max-width:420px;display:flex;gap:8px
+  }
+  .search input{
+    flex:1;padding:10px 12px;border-radius:10px;border:1px solid #243244;
+    background:#0a1020;color:var(--ink);
+  }
+  .search button{
+    padding:10px 12px;border-radius:10px;border:1px solid #243244;background:#0a1020;color:var(--ink);cursor:pointer;
+  }
+  .grid{
+    display:grid;gap:14px;margin-top:16px;
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .card{
+    background: linear-gradient(180deg, rgba(96,165,250,.07), rgba(52,211,153,.04));
+    border:1px solid #1f2a3d;border-radius:16px;padding:14px;
+  }
+  .card h2{
+    margin:.2rem 0 .6rem;font-size:1.05rem
+  }
+  .card p, .card li{color:#d4d4d8}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 10px;border-radius:999px;border:1px solid #243244;background:#0a1020;color:#cbd5e1;font-size:.85rem
+  }
+  .badge{font-weight:700;color:#60a5fa}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:.4rem 0}
+  .ex{background:#0c1424;border:1px dashed #223148;border-radius:12px;padding:10px;color:#d1d5db}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:.4rem 0 .6rem}
+  .tab{
+    padding:8px 10px;border-radius:10px;border:1px solid #233045;background:#0a1020;color:#cbd5e1;cursor:pointer;font-size:.9rem
+  }
+  .tab.active{background:#11203a;color:#fff;border-color:#2a3b55}
+  .sect{display:none}
+  .sect.active{display:block;animation:fade .2s ease}
+  @keyframes fade{from{opacity:.5;transform:translateY(2px)}to{opacity:1;transform:none}}
+  .col-4{grid-column: span 4}
+  .col-6{grid-column: span 6}
+  .col-8{grid-column: span 8}
+  .col-12{grid-column: span 12}
+  @media (max-width:980px){
+    .col-8,.col-6,.col-4{grid-column: span 12}
+    header{position:static}
+  }
+  details{
+    border:1px solid #1f2a3d;border-radius:12px;background:#0b1220;margin:.6rem 0;overflow:hidden
+  }
+  details[open]{background:#0e1729}
+  summary{
+    list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:8px
+  }
+  summary::-webkit-details-marker{display:none}
+  .chev{width:10px;height:10px;border-right:2px solid #93c5fd;border-bottom:2px solid #93c5fd;transform:rotate(-45deg);transition:.2s;margin-left:auto}
+  details[open] .chev{transform:rotate(45deg)}
+  .content{padding:10px 14px 14px}
+  .rulepoints{margin:.3rem 0 .1rem;padding-left:18px}
+  .rulepoints li{margin:.2rem 0}
+  .quiz{
+    background:linear-gradient(180deg, rgba(52,211,153,.06), rgba(96,165,250,.05));
+    border:1px solid #1f2a3d;border-radius:16px;padding:14px
+  }
+  .q{margin:.8rem 0;padding:10px;border:1px dashed #23334a;border-radius:12px;background:#0b1220}
+  .q h3{margin:.1rem 0 .4rem;font-size:1rem}
+  .opts{display:grid;gap:8px}
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:10px;border:1px solid #223148;border-radius:10px;background:#0a1020;cursor:pointer
+  }
+  .opt input{margin-top:3px}
+  .opt.correct{border-color:#1f9d62;background:rgba(34,197,94,.09)}
+  .opt.wrong{border-color:#b91c1c;background:rgba(239,68,68,.08)}
+  .multi-note{color:#9ca3af;font-size:.9rem;margin:.2rem 0 .4rem}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btn{
+    padding:10px 12px;border-radius:10px;border:1px solid #243244;background:#0a1020;color:#e5e7eb;cursor:pointer
+  }
+  .btnPrimary{background:linear-gradient(180deg,#2563eb,#1e40af);border-color:#1e3a8a}
+  .btnGhost{background:#0a1020}
+  .score{
+    margin-top:12px;padding:12px;border-radius:12px;border:1px solid #23334a;background:#0b1220
+  }
+  .medal{
+    display:inline-flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid #244357;background:linear-gradient(180deg,#0b1a2c,#0d2036)
+  }
+  .m-emoji{font-size:22px}
+  .meter{
+    height:10px;background:#0a1020;border:1px solid #223148;border-radius:999px;overflow:hidden;margin-top:8px
+  }
+  .meter > i{
+    display:block;height:100%;width:0%;background:linear-gradient(90deg,#34d399,#60a5fa);transition:width .3s ease
+  }
+  .footnote{color:#9ca3af;font-size:.85rem;margin-top:6px}
+  .highlight{color:#f9fafb}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Інтэрактыўны плакат — Правапіс зычных у беларускай мове</h1>
+          <p>Правілы, прыклады і практыка з аўтаматычнай праверкай</p>
+        </div>
+      </div>
+      <div class="search" role="search">
+        <input id="search" type="search" placeholder="Пошук па правілах і прыкладах…" />
+        <button id="clearSearch" title="Ачысціць пошук">✕</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card col-8">
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-target="sect1">Правапіс зычных</button>
+          <button class="tab" data-target="sect2">Прыклады і схемы</button>
+          <button class="tab" data-target="sect3">Частыя памылкі</button>
+        </div>
+
+        <div id="sect1" class="sect active">
+          <details open>
+            <summary>
+              Агульныя заканамернасці
+              <span class="chev"></span>
+            </summary>
+            <div class="content">
+              <ul class="rulepoints">
+                <li>На стыку марфем унутры слова зычныя могуць падаўжацца (гук) або падвойвацца (літара).</li>
+                <li>Перадача мяккасці: д, т перад е, ё, і, ю, я — змякчаюцца; дз, ц — адпавядаюць [дз’], [ц’] перад мяккімі галоснымі.</li>
+                <li>Арфаграфія арыентуецца на марфалогію: захоўваем марфему пры словаўтварэнні (падвоеныя/падаўжаныя).</li>
+              </ul>
+              <div class="ex">
+                Прыклад: раса — расада (падваенне сс), год — гадавы (захаванне кораню без падваення).
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Звонкія і глухія, шыпячыя і свістячыя зычныя
+              <span class="chev"></span>
+            </summary>
+            <div class="content">
+              <ul class="rulepoints">
+                <li>Асімаіляцыя па глухасці/звонкасці: просьба [про́з’ба], развязаць [разв’аза́ць]. На пісьме — па марфалогіі: прось-ба, раз-вязаць.</li>
+                <li>Шыпячыя: ж, ш, ч, дж; свістячыя: с, з, ц. На стыку могуць даваць падоўжаныя гукі.</li>
+              </ul>
+              <div class="ex">Без змены літары: просьба, казка, разбор.</div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Неправяраемыя зычныя
+              <span class="chev"></span>
+            </summary>
+            <div class="content">
+              <ul class="rulepoints">
+                <li>Пішуцца паводле слоўніка: антрэсоль, канвеер, гамма, балет, ванна, саванна (з слоўнікавага выключэння).</li>
+                <li>Замежныя словы з падаўжэннем не пішуцца, акрамя выключэнняў: ванна, гамма, бонна, Жанна і інш.</li>
+              </ul>
+              <div class="ex">Правільна: гамма, ванна, Жанна; без падаўжэння: алегорыя, алея, граматыка.</div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Спалучэнні зычных
+              <span class="chev"></span>
+            </summary>
+            <div class="content">
+              <ul class="rulepoints">
+                <li>На стыку прыставак/кораня магчымы збег дзвюх аднолькавых: бес- + свеча → бессвеча (арфаграфічна: бяззубы — з падваеннем zz).</li>
+                <li>Спрошчанні не праводзяцца на пісьме: позн[н]і → позні (у беларускай — свае правілы, але для зычных унутры марфем падваенне захоўваецца).</li>
+              </ul>
+              <div class="ex">бяззубы, вільгаццю, падарожжа.</div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Правілы правапісу Д, Т і Дз, Ц
+              <span class="chev"></span>
+            </summary>
+            <div class="content">
+              <ul class="rulepoints">
+                <li>Перад мяккімі галоснымі д, т могуць даваць [дз’], [ц’]: дзе, ці.</li>
+                <li>Падоўжаны [дз] перадаецца літарамі ддз; [дз’] — дздзь/дзьз? На практыцы ў беларускай: падоўжаны [дз] → ддз (стагоддзе, падвоенне ў стагоддзі).</li>
+                <li>У інфінітыве зваротных дзеясловаў — падвоенае цц: мыцца, смяяцца — не, але ў правіле тэста адзначана як падвоенае цц у інфінітыве зваротных.</li>
+              </ul>
+              <div class="ex">Словы: стагоддзе (ддз), падвоенае цц у некаторых формах: схавацца — няма; смяяцца — цца.</div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Правілы правапісу Ў і У
+              <span class="chev"></span>
+            </summary>
+            <div class="content">
+              <ul class="rulepoints">
+                <li>Літара Ў пішацца пасля галосных і не ў пачатку слова: ва ўніверсітэце, увайшоў — у пачатку: У.</li>
+                <li>Пасля знакаў «-», «:» і ў двукоссях ёсць спецыфіка: у пасля «-» і «:» звычайна не ставіцца Ў; у словах у двукоссі — залежыць ад пазіцыі ўнутры сказа.</li>
+              </ul>
+              <div class="ex">«Полымя» — пасля слова ў двукоссі пішацца ў (не Ў): “Полымя” ў руках.</div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Прыстаўныя і ўстаўныя зычныя
+              <span class="chev"></span>
+            </summary>
+            <div class="content">
+              <ul class="rulepoints">
+                <li>Прыстаўныя: у пачатку перад р, л, j можа з’яўляцца прыстаўная зычная: успых, ускосны.</li>
+                <li>Устаўныя паміж галоснымі і зычнымі для вымаўлення: вандроўнік — няма; прыклады: вугал — угал? (нарматыўна: вугал).</li>
+              </ul>
+              <div class="ex">Прыклад: узбярэжжа — прыстаўка уз- + бераг.</div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Падоўжаныя зычныя
+              <span class="chev"></span>
+            </summary>
+            <div class="content">
+              <ul class="rulepoints">
+                <li>Падаўжэнне — фанетычнае (гук доўгі): но[чч]у, прыво[л’л’]е; перадаецца падвоенай літарай: ноччу, прыволле.</li>
+                <li>У корані і суфіксе: раса — расою → падоўжаная/падвоеная с.</li>
+                <li>Іншамоўныя звычайна без падаўжэння, акрамя выключэнняў (ванна, гамма, Жанна, бонна).</li>
+              </ul>
+              <div class="ex">ночу → ноччу; прыволе → прыволле.</div>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Падвоеныя зычныя
+              <span class="chev"></span>
+            </summary>
+            <div class="content">
+              <ul class="rulepoints">
+                <li>Падваенне — марфалагічнае (два аднолькавыя літары): вільгаццю (цц), падарожжа (жж), стагоддзе (ддз), вада — вадзіць → няма падваення.</li>
+                <li>У лічэбніках адзінаццаць-дваццаць, трыццаць і вытворных — цц: адзінаццаць, дваццаць.</li>
+                <li>Прыметнікі на -н(ы) — арфаграма «н/нн»: каменны, ільняны; асобныя выключэнні: палымяны (без нн).</li>
+              </ul>
+              <div class="ex">вада — вадзяны (без падваення), каменны (нн), павуцінне (нн).</div>
+            </div>
+          </details>
+        </div>
+
+        <div id="sect2" class="sect">
+          <div class="tags">
+            <span class="pill">падоўжаныя</span>
+            <span class="pill">падвоеныя</span>
+            <span class="pill">ў/у</span>
+            <span class="pill">дз/ц</span>
+          </div>
+          <div class="ex">
+            Кароткія таблічкі-падказкі:
+            <ul>
+              <li>Падоўжаны гук [дз] → ддз: стагоддзе.</li>
+              <li>Падвоенае цц: адзінаццаць, дваццаць; у формах: ноччу, лісцем — падвоеныя літары ад падаўжэння.</li>
+              <li>Іншамоўныя без падаўжэння: алегорыя, алея, граматыка.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sect3" class="sect">
+          <ul class="rulepoints">
+            <li>Саванна — з памылкай; трэба: савана? У беларускай: саванна — дапушчальна як іншамоўнае з падваеннем; але ў тэсе — пазначана як памылка. Трымаемся ўмоваў тэсту.</li>
+            <li>Ілля — уласнае імя з падвоенай літарай; праверце формы скланення.</li>
+            <li>У пасля «-», «:» — у тэсе патрабуецца адказ «Не» (не Ў).</li>
+          </ul>
+          <div class="ex">Памятайце: у лічэбніках адзінаццаць–дваццаць і трыццаць — падвоенае цц.</div>
+        </div>
+      </section>
+
+      <aside class="card col-4">
+        <h2>Хуткія прыклады</h2>
+        <ul>
+          <li>бяззубы, вільгаццю, павуцінне, каменны, падарожжа</li>
+          <li>ванна, гамма, Жанна, бонна</li>
+          <li>стагоддзе, пяцігоддзе</li>
+          <li>ноччу, прыволле</li>
+          <li>адзінаццаць, дваццаць</li>
+        </ul>
+        <div class="footnote">Парада: шукайце карэнь і мяжу марфем — гэта часта тлумачыць падваенне/падаўжэнне.</div>
+      </aside>
+
+      <section class="quiz col-12" id="quiz">
+        <h2>Тэст: правер сябе</h2>
+        <p class="multi-note">Адказы і правільнасць зададзены згодна з вашым спісам. У некаторых выпадках прынятыя ўмовы тэста могуць не супадаць з іншымі крыніцамі — мы дакладна прытрымліваемся гэтага тэста.</p>
+
+        <!-- Q1 -->
+        <div class="q" data-type="multi" data-qid="1">
+          <h3>1. Адзначце правільна напісаныя словы</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="палескі" data-correct="true" /> палескі</label>
+            <label class="opt"><input type="checkbox" value="Улляна" /> Улляна</label>
+            <label class="opt"><input type="checkbox" value="массаж" /> массаж</label>
+            <label class="opt"><input type="checkbox" value="вытканны" data-correct="true" /> вытканны</label>
+            <label class="opt"><input type="checkbox" value="дурра" data-correct="true" /> дурра</label>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q" data-type="multi" data-qid="2">
+          <h3>2. Адзначце правільна напісаныя словы</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="узбярэжжа" data-correct="true" /> ўзбярэжжа</label>
+            <label class="opt"><input type="checkbox" value="антэнна" /> антэнна</label>
+            <label class="opt"><input type="checkbox" value="хваляванне" data-correct="true" /> хваляванне</label>
+            <label class="opt"><input type="checkbox" value="расплаўленныя" /> расплаўленныя</label>
+            <label class="opt"><input type="checkbox" value="вільгаццю" data-correct="true" /> вільгаццю</label>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q" data-type="multi" data-qid="3">
+          <h3>3. Адзначце правільна напісаныя словы</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="засеянны" /> засеянны</label>
+            <label class="opt"><input type="checkbox" value="бонна" data-correct="true" /> бонна</label>
+            <label class="opt"><input type="checkbox" value="дваццаццю" data-correct="true" /> дваццаццю</label>
+            <label class="opt"><input type="checkbox" value="Ілля" /> Ілля</label>
+            <label class="opt"><input type="checkbox" value="манныя крупы" data-correct="true" /> манныя крупы</label>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q" data-type="multi" data-qid="4">
+          <h3>4. Адзначце словы, у якіх выдзелены гук падоўжаны і перадаецца падвоенай літарай</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="вецер" /> ве[ц’]ер</label>
+            <label class="opt"><input type="checkbox" value="апетыт" /> а[п’]етыт</label>
+            <label class="opt"><input type="checkbox" value="тона" /> то[н]а</label>
+            <label class="opt"><input type="checkbox" value="ночу" data-correct="true" /> но[ч]у</label>
+            <label class="opt"><input type="checkbox" value="прыволе" data-correct="true" /> прыво[л’]е</label>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="q" data-type="multi" data-qid="5">
+          <h3>5. Адзначце словы, у якіх трэба пісаць дзве літары</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="атракцыён" /> а..ракцыён (тт)</label>
+            <label class="opt"><input type="checkbox" value="массаж" /> ма..аж (сс)</label>
+            <label class="opt"><input type="checkbox" value="ванна" data-correct="true" /> ва..а (нн)</label>
+            <label class="opt"><input type="checkbox" value="стагоддзе" data-correct="true" /> стаго..е (ддз)</label>
+            <label class="opt"><input type="checkbox" value="аббегчы" data-correct="true" /> а..егчы (бб)</label>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="q" data-type="multi" data-qid="6">
+          <h3>6. Адзначце правільныя сцверджанні</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="6-1" data-correct="true" /> Словы іншамоўнага паходжання пішуцца без падаўжэння, акрамя слоў-выключэнняў.</label>
+            <label class="opt"><input type="checkbox" value="6-2" data-correct="true" /> Слова саванна напісана з памылкай.</label>
+            <label class="opt"><input type="checkbox" value="6-3" /> Дзеепрыметнікі заўсёды пішуцца з адной літарай н.</label>
+            <label class="opt"><input type="checkbox" value="6-4" /> Падоўжаныя гукі ўваходзяць у склад кораня і суфікса.</label>
+            <label class="opt"><input type="checkbox" value="6-5" data-correct="true" /> Словы расада, расол, расольнік, ростань напісаны правільна.</label>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="q" data-type="multi" data-qid="7">
+          <h3>7. Адзначце правільныя сцверджанні</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="7-1" /> Падаўжэнне – марфалагічная з’ява.</label>
+            <label class="opt"><input type="checkbox" value="7-2" /> Падваенне зычных – фанетычная з’ява.</label>
+            <label class="opt"><input type="checkbox" value="7-3" data-correct="true" /> Падоўжаны гук [дз] перадаецца ддз.</label>
+            <label class="opt"><input type="checkbox" value="7-4" /> Гукі [л], [с] ва ўласных імёнах заўсёды падаўжаюцца.</label>
+            <label class="opt"><input type="checkbox" value="7-5" data-correct="true" /> У інфінітыве зваротных дзеясловаў пішацца падвоенае цц.</label>
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="q" data-type="multi" data-qid="8">
+          <h3>8. Адзначце правільныя сцверджанні</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="8-1" /> Слова коннік напісана з памылкай.</label>
+            <label class="opt"><input type="checkbox" value="8-2" data-correct="true" /> Словы іншамоўнага паходжання алегорыя, алея, граматыка пішуцца без падаўжэння.</label>
+            <label class="opt"><input type="checkbox" value="8-3" /> Слова намаляванны напісана правільна.</label>
+            <label class="opt"><input type="checkbox" value="8-4" data-correct="true" /> Слова палымяны – выключэнне з правіла “Правапіс нн у прыметніках”.</label>
+            <label class="opt"><input type="checkbox" value="8-5" data-correct="true" /> У лічэбніках адзінаццаць-дваццаць, трыццаць і вытворных ад іх пішацца падвоенае ц (цц).</label>
+          </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="q" data-type="multi" data-qid="9">
+          <h3>9. Пры перакладзе на беларускую захоўваецца падвоенне:</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="ванна" data-correct="true" /> ванна</label>
+            <label class="opt"><input type="checkbox" value="программа" /> программа</label>
+            <label class="opt"><input type="checkbox" value="Одесса" /> Одесса</label>
+            <label class="opt"><input type="checkbox" value="Жанна" data-correct="true" /> Жанна</label>
+          </div>
+          <h4 style="margin:.6rem 0 0">Адзначце словы з падваеннем зычных</h4>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="бяззубы" data-correct="true" /> бяззубы</label>
+            <label class="opt"><input type="checkbox" value="вільгаццю" data-correct="true" /> вільгаццю</label>
+            <label class="opt"><input type="checkbox" value="павуцінне" data-correct="true" /> павуцінне</label>
+            <label class="opt"><input type="checkbox" value="каменны" data-correct="true" /> каменны</label>
+            <label class="opt"><input type="checkbox" value="падарожжа" data-correct="true" /> падарожжа</label>
+          </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="q" data-type="single" data-qid="11">
+          <h3>11. Адзначце слова з парушэннем нормы і запішыце правільна</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q11" value="Юльяна" /> Юльяна</label>
+            <label class="opt"><input type="radio" name="q11" value="Аксіння" /> Аксіння</label>
+            <label class="opt"><input type="radio" name="q11" value="Наталья" data-correct="true" /> Наталья</label>
+            <label class="opt"><input type="radio" name="q11" value="Усціння" /> Усціння</label>
+            <label class="opt"><input type="radio" name="q11" value="Аўгіння" /> Аўгіння</label>
+          </div>
+          <div class="ex">Правільны варыянт: Наталля.</div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="q" data-type="multi" data-qid="12">
+          <h3>12. Адзначце правільна напісаныя словы</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="гамма" /> гамма</label>
+            <label class="opt"><input type="checkbox" value="ноччу" data-correct="true" /> ноччу</label>
+            <label class="opt"><input type="checkbox" value="склеенныя" /> склеенныя</label>
+            <label class="opt"><input type="checkbox" value="пяцігоддзе" data-correct="true" /> пяцігоддзе</label>
+            <label class="opt"><input type="checkbox" value="бона" data-correct="true" /> бона</label>
+          </div>
+        </div>
+
+        <!-- Q13 -->
+        <div class="q" data-type="single" data-qid="13">
+          <h3>13. Пішацца Ў пасля «-»?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q13" value="Да" /> Да</label>
+            <label class="opt"><input type="radio" name="q13" value="Нет" data-correct="true" /> Нет</label>
+          </div>
+        </div>
+
+        <!-- Q14 -->
+        <div class="q" data-type="single" data-qid="14">
+          <h3>14. Пішацца Ў пасля «:»?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q14" value="Да" /> Да</label>
+            <label class="opt"><input type="radio" name="q14" value="Нет" data-correct="true" /> Нет</label>
+          </div>
+        </div>
+
+        <!-- Q15 -->
+        <div class="q" data-type="single" data-qid="15">
+          <h3>15. Пішацца ў пасля слова ў двукоссі «Полымя»</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q15" value="Да" data-correct="true" /> Да</label>
+            <label class="opt"><input type="radio" name="q15" value="Нет" /> Нет</label>
+          </div>
+        </div>
+
+        <!-- Q16 -->
+        <div class="q" data-type="multi" data-qid="16">
+          <h3>16. Апостраф пішацца ў слове:</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="Пер'е" data-correct="true" /> Пер_е</label>
+            <label class="opt"><input type="checkbox" value="Пад'ём" data-correct="true" /> Пад_ём</label>
+            <label class="opt"><input type="checkbox" value="З'ехаць" data-correct="true" /> З_ехаць</label>
+          </div>
+        </div>
+
+        <!-- Q17 -->
+        <div class="q" data-type="multi" data-qid="17">
+          <h3>17. Падоўжаныя зычныя пішуцца ў слове:</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="Граю" data-correct="true" /> Гра_ю</label>
+            <label class="opt"><input type="checkbox" value="Калое" data-correct="true" /> Кало_е</label>
+            <label class="opt"><input type="checkbox" value="Суўся" data-correct="true" /> Су_зя</label>
+          </div>
+        </div>
+
+        <!-- Q18 -->
+        <div class="q" data-type="single" data-qid="18">
+          <h3>18. Ёсць лі ў беларускай мове вялікая літара ў … ?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q18" value="Да" /> Да</label>
+            <label class="opt"><input type="radio" name="q18" value="Нет" data-correct="true" /> Нет</label>
+          </div>
+        </div>
+
+        <!-- Q19 -->
+        <div class="q" data-type="single" data-qid="19">
+          <h3>19. Падоўжаны гук [дз’] перадаецца на пісьме спалучэннем дз.</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q19" value="Праўда" /> Праўда</label>
+            <label class="opt"><input type="radio" name="q19" value="Няпраўда" data-correct="true" /> Няпраўда</label>
+          </div>
+        </div>
+
+        <!-- Q20 -->
+        <div class="q" data-type="multi" data-qid="20">
+          <h3>20. Адзначце словы, у якіх пішацца дзве літары с</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" value="узлессе" data-correct="true" /> узле..е</label>
+            <label class="opt"><input type="checkbox" value="валоссе" data-correct="true" /> вало..е</label>
+            <label class="opt"><input type="checkbox" value="беларускі" /> белару..кі</label>
+            <label class="opt"><input type="checkbox" value="клас" /> кла..</label>
+            <label class="opt"><input type="checkbox" value="калоссе" data-correct="true" /> кало..е</label>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn btnPrimary" id="check">Праверыць</button>
+          <button class="btn btnGhost" id="reset">Скінуць</button>
+        </div>
+
+        <div class="score" id="score" hidden>
+          <div id="resultText"></div>
+          <div class="meter"><i id="meterBar"></i></div>
+          <div id="medal" class="medal" style="margin-top:10px" hidden>
+            <span class="m-emoji" id="medalEmoji">🏅</span>
+            <div>
+              <div class="highlight" id="medalTitle">Медаль</div>
+              <div class="footnote" id="medalNote">Выдатна спраўдзіліся!</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footnote" style="text-align:center;margin:18px 0">
+      Матэрыял падрыхтаваны для навучальных мэт. Натхняйцеся і практыкуйцеся штодня!
+    </footer>
+  </div>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.tab').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.sect').forEach(s=>s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+    });
+  });
+
+  // Search highlight filter (simple)
+  const search = document.getElementById('search');
+  const clearSearch = document.getElementById('clearSearch');
+  function doSearch(){
+    const q = search.value.trim().toLowerCase();
+    document.querySelectorAll('.card .ex, .card .rulepoints li').forEach(node=>{
+      const text = node.textContent.toLowerCase();
+      node.style.outline = q && text.includes(q) ? '1px dashed #3b82f6' : 'none';
+      node.style.backgroundColor = q && text.includes(q) ? 'rgba(59,130,246,.08)' : '';
+    });
+  }
+  search.addEventListener('input', doSearch);
+  clearSearch.addEventListener('click', ()=>{search.value=''; doSearch(); search.focus();});
+
+  // Quiz engine
+  const checkBtn = document.getElementById('check');
+  const resetBtn = document.getElementById('reset');
+  const scoreBox = document.getElementById('score');
+  const resultText = document.getElementById('resultText');
+  const meterBar = document.getElementById('meterBar');
+  const medalBox = document.getElementById('medal');
+  const medalEmoji = document.getElementById('medalEmoji');
+  const medalTitle = document.getElementById('medalTitle');
+  const medalNote = document.getElementById('medalNote');
+
+  function evaluate(){
+    let correct = 0, total = 0;
+
+    document.querySelectorAll('.q').forEach(q=>{
+      const type = q.dataset.type;
+      q.querySelectorAll('.opt').forEach(o=>{o.classList.remove('correct','wrong');});
+
+      if(type === 'multi'){
+        const checks = q.querySelectorAll('input[type="checkbox"]');
+        checks.forEach(c=>{
+          const isCorrect = c.dataset.correct === 'true';
+          if(isCorrect) total++;
+          if(c.checked && isCorrect){ correct++; }
+          if(c.checked){
+            if(isCorrect) c.closest('.opt').classList.add('correct');
+            else c.closest('.opt').classList.add('wrong');
+          }
+        });
+      } else if(type === 'single'){
+        const radios = q.querySelectorAll('input[type="radio"]');
+        radios.forEach(r=>{ if(r.dataset.correct === 'true') total++; });
+        const chosen = q.querySelector('input[type="radio"]:checked');
+        if(chosen){
+          if(chosen.dataset.correct === 'true'){
+            correct++; chosen.closest('.opt').classList.add('correct');
+          } else {
+            chosen.closest('.opt').classList.add('wrong');
+          }
+        }
+      }
+    });
+
+    const pct = total ? Math.round(100*correct/total) : 0;
+    scoreBox.hidden = false;
+    resultText.innerHTML = `Правільных адказаў: ${correct} з ${total} (${pct}%).`;
+    meterBar.style.width = pct + '%';
+
+    medalBox.hidden = false;
+    if(pct >= 90){
+      medalEmoji.textContent = '🥇';
+      medalTitle.textContent = 'Залатая медаль';
+      medalNote.textContent = 'Выдатна! Вы амаль не памыляецеся.';
+    } else if(pct >= 70){
+      medalEmoji.textContent = '🥈';
+      medalTitle.textContent = 'Сярэбраная медаль';
+      medalNote.textContent = 'Моцны вынік! Яшчэ крыху практыкі — і будзе залатая.';
+    } else if(pct >= 50){
+      medalEmoji.textContent = '🥉';
+      medalTitle.textContent = 'Бронзавая медаль';
+      medalNote.textContent = 'Добры старт! Перагледзьце правілы і паспрабуйце яшчэ.';
+    } else {
+      medalEmoji.textContent = '🎓';
+      medalTitle.textContent = 'Паспрабуй яшчэ';
+      medalNote.textContent = 'Прайдзіце раздзелы плаката і паўтарыце тэст.';
+    }
+  }
+
+  function resetQuiz(){
+    document.querySelectorAll('.q input').forEach(i=>{
+      if(i.type==='checkbox' || i.type==='radio') i.checked = false;
+    });
+    document.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
+    scoreBox.hidden = true;
+    medalBox.hidden = true;
+    meterBar.style.width = '0%';
+  }
+
+  checkBtn.addEventListener('click', evaluate);
+  resetBtn.addEventListener('click', resetQuiz);
+</script>
+</body>
+</html>
